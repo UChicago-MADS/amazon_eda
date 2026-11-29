@@ -1,0 +1,151 @@
+== DATA QUALITY ==
+rows 1860818 | customers 5047
+exact duplicate rows: 11626 (0.62%)
+missing % by column:
+ Date               0.00
+PricePerUnit       0.00
+Quantity           0.00
+DeliveryState      4.72
+ProductName        4.82
+ProductISBN        0.05
+ProductCategory    4.81
+CustomerID         0.00
+Revenue            0.00
+rows with ProductName AND ProductCategory both missing: 88832
+rows after 2022-12-31 (dictionary says purchases end by then): 40409
+rows 2023+ by month:
+ Date
+2023-01    17728
+2023-02    15723
+2023-03     6908
+2023-05        8
+2023-06       18
+2023-07       14
+2023-09        3
+2024-08        7
+Freq: M
+ISBNs with >1 distinct names: 27560
+categories: 1871 | appearing <10 times: 237
+Quantity quantiles:
+ 0.500      1.0
+0.900      1.0
+0.990      4.0
+0.999    125.0
+1.000    339.0
+Price quantiles:
+ 0.010       1.0100
+0.500      13.9900
+0.990     174.7766
+0.999     559.0000
+1.000    6398.9500
+line revenue quantiles:
+ 0.500      14.88
+0.990     249.99
+0.999    2078.96
+1.000    8998.50
+price<=$0.5: 5640 | line revenue>$1000: 4898
+gift-card rows: 27734 revenue share 1.61%
+same customer, multiple states: 2751 customers
+
+== TIME ==
+        rows     revenue  active  rev_per_active
+Date                                            
+2018  227412   7795388.0    4301          1812.0
+2019  267933   8695204.0    4540          1915.0
+2020  411142  11612352.0    4743          2448.0
+2021  469829  13423368.0    4882          2750.0
+2022  444093  12973069.0    4888          2654.0
+new customers by first-purchase year:
+ Date
+2018    4301
+2019     388
+2020     213
+2021     109
+2022      35
+2024       1
+
+== CUSTOMERS ==
+train customers (purchased 2018-2020): 4902 | customers whose first purchase is 2021-22: 145
+train customer describe:
+        orders   lines     spend  recency_days  categories
+count  4902.0  4902.0    4902.0        4902.0      4902.0
+mean     84.6   184.9    5733.0          46.6        77.6
+std      89.6   224.3   25526.2         123.8        70.7
+min       1.0     1.0       3.9           0.0         0.0
+10%       8.0    13.0     315.7           0.0         8.0
+50%      55.0   110.5    2651.9           9.0        59.0
+90%     202.9   448.9   10798.9         111.0       175.0
+99%     417.0  1079.9   27453.4         720.9       319.0
+max     695.0  2298.0  817311.9        1095.0       524.0
+top 10% of customers = 52.2% of train revenue; top 1% = 27.8%
+one-order customers: 1.6%
+train customers also active in 2021-22: 98.9%
+corr (log) orders/spend/recency:
+               orders  spend  recency_days
+orders          1.00   0.93         -0.64
+spend           0.93   1.00         -0.60
+recency_days   -0.64  -0.60          1.00
+
+== PRODUCTS ==
+top 15 categories by revenue:
+                                    lines    revenue  customers  rev_share_%
+ProductCategory                                                            
+ABIS_BOOK                          86423  1486608.2       4226          2.8
+NUTRITIONAL_SUPPLEMENT             26463  1084113.0       2738          2.1
+MEDICATION                         16135   908019.3       2426          1.7
+GIFT_CARD                          27341   887639.4       2610          1.7
+DRINK_FLAVORED                      9815   864181.7       1194          1.7
+TOILET_PAPER                        5126   818683.6       1012          1.6
+DIGITAL_DEVICE_4                    1915   781978.7        939          1.5
+BATTERY                            10828   760468.6       2587          1.5
+PET_FOOD                           37315   752841.5       2028          1.4
+PHYSICAL_VIDEO_GAME_SOFTWARE        6863   749000.8       1604          1.4
+PROTEIN_SUPPLEMENT_POWDER           3682   722340.5        902          1.4
+SPEAKERS                            2548   699813.0       1421          1.3
+STANDALONE_STREAMING_MEDIA_PLAYER   1226   633340.1        738          1.2
+ELECTRONIC_CABLE                   18314   604405.7       3497          1.2
+NOTEBOOK_COMPUTER                   1016   578418.9        748          1.1
+top 15 categories cover 23.6% of revenue
+top 10 products by # customers (the 'site-wide bestseller' baseline):
+                                                                      name  lines  customers
+ProductISBN                                                                                
+B00IX1I3G6                            Amazon.com Gift Card Balance Reload  11373       1157
+B086KKT3RX                                                  Amazon Reload   6021        836
+B07PCMWTSG                                          Amazon.com eGift Card   1406        534
+B004LLIKVU                                          Amazon.com eGift Card   1388        465
+B07FZ8S74R   Echo Dot (3rd Gen, 2018 release) - Smart speaker with Alexa     478        373
+B00LH3DMUO   Amazon Basics 36 Pack AAA High-Performance Alkaline Batterie    557        363
+B079QHML21   Fire TV Stick 4K streaming device with Alexa Voice Remote (i    461        350
+B00MNV8E0C   Amazon Basics 48 Pack AA High-Performance Alkaline Batteries    994        305
+B01MZEEFNX   Amazon Smart Plug, works with Alexa – A Certified for Humans    440        291
+B0791TX5P5   Fire TV Stick streaming device with Alexa built in, includes    603        268
+best seller reaches 22.9% of customers
+top 10 states by customers:
+                customers     revenue
+DeliveryState                       
+CA                   917  4242650.45
+FL                   756  3111390.13
+TX                   740  3580854.15
+NY                   595  2317153.81
+PA                   526  2162956.89
+IL                   441  1708903.12
+OH                   419  2079471.40
+NC                   395  1648069.24
+VA                   377  1181113.74
+GA                   356  1209895.32
+
+top-12 category spend share across customers (mean / std / max):
+                                mean    std  max
+ProductCategory                                
+ABIS_BOOK                     0.350  0.316  1.0
+NUTRITIONAL_SUPPLEMENT        0.113  0.187  1.0
+MEDICATION                    0.046  0.102  1.0
+GIFT_CARD                     0.157  0.247  1.0
+DRINK_FLAVORED                0.029  0.101  1.0
+TOILET_PAPER                  0.017  0.065  1.0
+DIGITAL_DEVICE_4              0.020  0.073  1.0
+BATTERY                       0.047  0.117  1.0
+PET_FOOD                      0.093  0.182  1.0
+PHYSICAL_VIDEO_GAME_SOFTWARE  0.064  0.154  1.0
+PROTEIN_SUPPLEMENT_POWDER     0.023  0.081  1.0
+SPEAKERS                      0.041  0.115  1.0

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.csv
+*.zip
+*.xlsx
+*.parquet
+*.npy
+*.faiss
+*.png
+*.html
+data/data/
+data/recs/out/
